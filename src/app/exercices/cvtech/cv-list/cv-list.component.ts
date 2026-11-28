@@ -12,7 +12,8 @@ import { CvItemComponent } from '../cv-item/cv-item.component';
 export class CvListComponent {
   title = input('Liste des CVs');
   imageSize = input(44);
-  cvs = input<readonly Cv[]>([]);   
+  cvs = input<readonly Cv[]>([]);
+  showDetails = input(true); 
   selectCv = output<Cv>();
   selectedCv = input<Cv | null>(null);
 

@@ -1,0 +1,15 @@
+<div class="page">
+  <a routerLink="/cv" class="back">← Retour à la liste</a>
+
+  @if (cv.isLoading()) {
+    <p role="status">Chargement du CV…</p>
+  } @else if (cv.error()) {
+    <p class="error" role="alert">CV introuvable.</p>
+  } @else if (cv.hasValue()) {
+    <app-cv-detail [cv]="cv.value() ?? null" />
+
+    @if (authService.isLoggedIn()) {
+      <button type="button" class="btn-delete" (click)="onDelete()">Supprimer ce CV</button>
+    }
+  }
+</div>

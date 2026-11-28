@@ -1,2 +1,14 @@
 .item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; cursor: pointer; }
 .item img { object-fit: cover; border-radius: 50%; border: 2px solid #33333371; }
+
+.btn-details {
+  margin-left: auto;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: #0d6efd;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+.btn-details:hover { background-color: #0a58ca; }
