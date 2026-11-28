@@ -17,5 +17,6 @@ export class Navbar {
    { path: '/rainbow', label: 'Arc-en-ciel' },
      { path: '/todo', label: 'Todo' },
     { path: '/week-todo', label: 'WeekTodo' },
+    { path: '/login', label: 'Login' },
   ];
 }
