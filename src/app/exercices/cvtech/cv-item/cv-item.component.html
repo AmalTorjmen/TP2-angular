@@ -1,4 +1,5 @@
 <div class="item" (click)="onClick()">
-  <img [src]="cv().path" [alt]="cv().firstname">
+  <img [ngSrc]="cv().path || 'avatars/default.svg'" [alt]="cv().firstname"
+       [width]="imageSize()" [height]="imageSize()">
   <span>{{ cv().firstname }} {{ cv().name }}</span>
 </div>

@@ -1,10 +1,14 @@
 <div class="layout">
-  <app-cv-list
-    class="col"
-    [cvs]="cvs"
-    [selectedCv]="selectedCv()"
-    (selectCv)="onSelectCv($event)"
-  />
+  @if (cvs.isLoading()) {
+    <p class="col" role="status">Chargement des CVs…</p>
+  } @else {
+    <app-cv-list
+      class="col"
+      [cvs]="cvs.value()"
+      [selectedCv]="selectedCv()"
+      (selectCv)="onSelectCv($event)"
+    />
+  }
 
   <app-cv-detail
     class="col"

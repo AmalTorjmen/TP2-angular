@@ -1,7 +1,7 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Todo } from '../../models/todo';
-import { TodoService } from '../../services/todo.service';
+import { TodoService } from './services/todo.service';
 
 @Component({
   selector: 'app-ex7-todo',

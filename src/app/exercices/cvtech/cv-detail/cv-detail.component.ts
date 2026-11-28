@@ -1,10 +1,11 @@
 import { Component, computed, input, inject } from '@angular/core'; 
 import { Cv } from '../../../models/cv';
-import { EmbaucheService } from '../../../services/embauche.service';
+import { CvListComponent } from '../cv-list/cv-list.component';
+import { EmbaucheService } from '../services/embauche.service';
 
 @Component({
   selector: 'app-cv-detail',
-  imports: [],
+  imports: [CvListComponent],
   templateUrl: './cv-detail.component.html',
   styleUrl: './cv-detail.component.css',
 })

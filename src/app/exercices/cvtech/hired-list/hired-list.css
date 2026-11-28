@@ -130,30 +130,4 @@ h2 {
   border-radius: 8px;
 }
 
-/* Toast de dépassement du budget */
-.toast-budget {
-  position: fixed;
-  bottom: 25px;
-  right: 25px;
-  z-index: 1000;
-  background-color: #dc3545;
-  color: white;
-  padding: 16px 22px;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  font-weight: 600;
-  animation: toast-in 0.3s ease;
-}
-
-@keyframes toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 .btn-delete { margin-top: 8px; background: #dc3545; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
