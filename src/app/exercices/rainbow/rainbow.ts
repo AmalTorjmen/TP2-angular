@@ -2,7 +2,7 @@
 import { Directive, HostBinding, HostListener } from '@angular/core';
 
 @Directive({
-  selector: 'input[type="text"][appRainbow]'
+  selector: 'input[appRainbow]'
 })
 export class Rainbow {
   colors = ['red', 'orange', 'yellow', 'green', 'blue', 'indigo', 'violet'];
