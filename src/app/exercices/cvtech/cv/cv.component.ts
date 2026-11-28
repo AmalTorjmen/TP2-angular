@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { CvListComponent } from '../cv-list/cv-list.component';
 import { CvDetailComponent } from '../cv-detail/cv-detail.component';
 import { Cv } from '../../../models/cv';
-import { CvService } from '../../../services/cv.service';
+import { CvService } from '../services/cv.service';
 
 @Component({
   selector: 'app-cv',

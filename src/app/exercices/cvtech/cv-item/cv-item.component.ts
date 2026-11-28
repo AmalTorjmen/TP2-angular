@@ -9,6 +9,7 @@ import { Cv } from '../../../models/cv';
 })
 export class CvItemComponent {
   cv = input.required<Cv>();
+  imageSize = input(44);
   selectCv = output<Cv>();
 
   onClick(): void {

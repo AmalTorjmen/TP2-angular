@@ -1,5 +1,5 @@
 import { Injectable, effect, signal } from '@angular/core';
-import { Todo } from '../models/todo';
+import { Todo } from '../../../models/todo';
 
 @Injectable()
 export class TodoService {

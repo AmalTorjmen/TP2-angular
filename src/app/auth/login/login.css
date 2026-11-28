@@ -1,0 +1,4 @@
+input { display: block; width: 100%; margin-bottom: 12px; padding: 6px; border: 1px solid #ccc; }
+input.invalid { border: 1px solid red; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.error { color: red; margin: -8px 0 12px; }

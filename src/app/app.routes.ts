@@ -6,6 +6,9 @@ import { RainbowDemo } from './exercices/rainbow/rainbow-demo/rainbow-demo';
 import { Ex7Todo } from './exercices/ex7-todo/ex7-todo';
 import { CvTech } from './exercices/cvtech/cvtech';
 import { Ex8WeekTodo } from './exercices/ex8-week-todo/ex8-week-todo';
+import { Login } from './auth/login/login';
+
+
 
 export const routes: Routes = [
   { path: '', redirectTo: 'ex1', pathMatch: 'full' }, // redirige vers ex1 automatiquement
@@ -15,7 +18,8 @@ export const routes: Routes = [
   { path: 'mini-word', component: MiniWord },       
   { path: 'rainbow', component: RainbowDemo },     
   { path: 'todo', component: Ex7Todo },             
-  { path: 'week-todo', component: Ex8WeekTodo },     
+  { path: 'week-todo', component: Ex8WeekTodo },   
+  { path: 'login', component: Login },  
   { path: '**', redirectTo: 'ex1' },
-
+  
 ];

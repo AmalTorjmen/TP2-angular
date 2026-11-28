@@ -1,5 +1,5 @@
 import { computed, signal,Service } from '@angular/core';
-import { Cv } from '../models/cv';
+import { Cv } from '../../../models/cv';
 
 
 

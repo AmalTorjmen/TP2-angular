@@ -1,5 +1,5 @@
 import { Service } from '@angular/core';
-import { Cv } from '../models/cv';
+import { Cv } from '../../../models/cv';
 
 @Service()
 export class CvService {
