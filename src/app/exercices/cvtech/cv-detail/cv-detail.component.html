@@ -1,6 +1,6 @@
 @if (cv(); as c) {
   <div class="card">
-    <app-cv-list title="" [cvs]="[c]" [imageSize]="96" />
+    <app-cv-list title="" [cvs]="[c]" [imageSize]="96" [showDetails]="false" />
     <p class="job">{{ c.job }}</p>
     <dl>
       <dt>Âge</dt><dd>{{ c.age }} ans</dd>

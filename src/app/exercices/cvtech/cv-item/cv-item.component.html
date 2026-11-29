@@ -1,5 +1,15 @@
 <div class="item" (click)="onClick()">
-  <img [src]="cv().path" [alt]="cv().firstname"
-       [style.width.px]="imageSize()" [style.height.px]="imageSize()">
+  <img [ngSrc]="cv().path || 'avatars/default.svg'" [alt]="cv().firstname"
+       [width]="imageSize()" [height]="imageSize()">
   <span>{{ cv().firstname }} {{ cv().name }}</span>
+
+    @if (showDetails()) {
+    <!-- stopPropagation : le clic sur « Détails » ne doit pas aussi sélectionner le CV -->
+    <button type="button" class="btn-details"
+            [routerLink]="['/cv', cv().id]"
+            (click)="$event.stopPropagation()">
+      Détails
+    </button>
+  }
+  
 </div>

@@ -6,7 +6,8 @@
     <div class="hired-list">
       @for (cv of hiredCvs(); track cv.id) {
         <article class="hired-card">
-          <img [src]="cv.path" [alt]="cv.firstname + ' ' + cv.name">
+          <img [ngSrc]="cv.path || 'avatars/default.svg'" [alt]="cv.firstname + ' ' + cv.name"
+               width="75" height="75">
           <div class="hired-info">
             <h3>{{ cv.firstname }} {{ cv.name }}</h3>
             <p>{{ cv.job }}</p>
@@ -18,11 +19,4 @@
       }
     </div>
   </section>
-}
-
-@if (toastMessage(); as message) {
-  <div class="toast-budget" role="alert" aria-live="assertive">
-    <span>⚠️</span>
-    {{ message }}
-  </div>
 }
