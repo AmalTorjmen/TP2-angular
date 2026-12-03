@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { form, FormField, FormRoot, required, email, minLength } from '@angular/forms/signals';
 import { blacklist } from '../validators/blacklist.validator';
 import { AuthService } from '../auth.service';
@@ -13,6 +13,7 @@ import { AuthService } from '../auth.service';
 export class Login {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
   protected readonly loginError = signal<string | null>(null);
 
@@ -29,7 +30,10 @@ export class Login {
     if (this.loginForm().invalid()) return;
     this.loginError.set(null);
     this.authService.login(this.credentials()).subscribe({
-      next: () => this.router.navigate(['/cv']),
+      next: () => {
+        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+        this.router.navigateByUrl(returnUrl?.startsWith('/') ? returnUrl : '/cv');
+      },
       error: () => this.loginError.set('Email ou mot de passe incorrect'),
     });
   }
