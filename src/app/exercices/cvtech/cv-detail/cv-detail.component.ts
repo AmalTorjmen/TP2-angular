@@ -15,7 +15,7 @@ import { ToastService } from '../../../core/toast/toast.service';
 })
 export class CvDetailComponent {
 
-  // Le segment :id de la route /cv/detail/:id est injecté ici grâce à withComponentInputBinding()
+  
   id = input<string>();
 
   private readonly cvService = inject(CvService);
@@ -24,10 +24,10 @@ export class CvDetailComponent {
   private readonly toast = inject(ToastService);
   protected readonly authService = inject(AuthService);
 
-  // true pendant la requête DELETE (évite le double clic)
+  
   readonly deleting = signal(false);
 
-  // Le CV est chargé (API, sinon fake) à chaque fois que l'id change
+  
   readonly cvResource = rxResource({
     params: () => this.id(),
     stream: ({ params }) => this.cvService.getCvById(Number(params)),
