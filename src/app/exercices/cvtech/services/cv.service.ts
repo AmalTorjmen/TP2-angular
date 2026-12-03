@@ -34,6 +34,6 @@ export class CvService {
   }
 
   deleteCv(id: number): Observable<unknown> {
-    return this.http.delete(`${CVS_URL}/${id}`); // le token sera ajouté par l'intercepteur de P5
+    return this.http.delete(`${CVS_URL}/${id}`); // le token sera ajouté par l'intercepteur
   }
 }

@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { CV_ROUTES } from './exercices/cvtech/cv.routes';
 import { guestGuard } from './core/guards/guest.guard';
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'cv', pathMatch: 'full' },
@@ -39,7 +39,25 @@ export const routes: Routes = [
       import('./exercices/ex8-week-todo/ex8-week-todo').then((m) => m.Ex8WeekTodo),
   },
 
- ...CV_ROUTES,
+  {
+    path: 'cv',
+    children: [
+      {
+        path: '',
+        title: 'CvTech',
+        loadComponent: () =>
+          import('./exercices/cvtech/cvtech').then((m) => m.CvTech),
+      },
+      {
+        path: 'detail/:id',
+        title: 'Détail du CV',
+        canActivate: [authGuard],
+        loadComponent: () =>
+          import('./exercices/cvtech/cv-detail/cv-detail.component')
+            .then((m) => m.CvDetailComponent),
+      },
+    ],
+  },
 
   {
     path: 'login',
