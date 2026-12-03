@@ -3,13 +3,11 @@
        [width]="imageSize()" [height]="imageSize()">
   <span>{{ cv().firstname }} {{ cv().name }}</span>
 
-    @if (showDetails()) {
-    <!-- stopPropagation : le clic sur « Détails » ne doit pas aussi sélectionner le CV -->
-    <button type="button" class="btn-details"
-            [routerLink]="['/cv', cv().id]"
-            (click)="$event.stopPropagation()">
-      Détails
-    </button>
-  }
+  <button type="button" class="btn-details"
+          [routerLink]="['/cv', 'detail', cv().id]"
+          (click)="$event.stopPropagation()">
+    Détails
+  </button>
+  
   
 </div>

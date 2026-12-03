@@ -13,8 +13,6 @@ export class CvItemComponent {
   cv = input.required<Cv>();
   imageSize = input(44);
 
-  // false dans le panneau de détail, pour ne pas afficher le bouton « Détails » dedans
-  showDetails = input(true);
   selectCv = output<Cv>();
 
   onClick(): void {

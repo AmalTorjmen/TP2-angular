@@ -6,7 +6,7 @@
     <li [class.row-even]="$even"
         [class.row-odd]="$odd"
         [class.selected]="cv === selectedCv()">
-      <app-cv-item [cv]="cv" [imageSize]="imageSize()" [showDetails]="showDetails()" (selectCv)="onSelect($event)" />
+      <app-cv-item [cv]="cv" [imageSize]="imageSize()" (selectCv)="onSelect($event)" />
     </li>
   }
 </ul>
