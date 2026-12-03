@@ -1,18 +1,35 @@
-import { Service } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Service, inject } from '@angular/core';
+import { Observable, catchError, of, throwError } from 'rxjs';
+import { CVS_URL } from '../../../core/config/api.config';
+import { ToastService } from '../../../core/toast/toast.service';
 import { Cv } from '../../../models/cv';
+import { FAKE_CVS } from '../data/fake-cvs';
 
+/** Seul point d'accès aux données des CVs : les composants ignorent leur origine. */
 @Service()
 export class CvService {
+  private readonly http = inject(HttpClient);
+  private readonly toast = inject(ToastService);
 
-  readonly cvs: readonly Cv[] = [
-    { id: 1, name: 'Smadhi',     firstname: 'Nour',  age: 23, cin: '01234567', job: 'Chef',         path: 'avatars/a1.png' },
-    { id: 2, name: 'Besrour',    firstname: 'Nour',  age: 22, cin: '07654321', job: 'Étudiante',    path: 'avatars/a2.png' },
-    { id: 3, name: 'Torjmane',   firstname: 'Amal',  age: 22, cin: '09876543', job: 'Développeuse', path: 'avatars/a3.png' },
-    { id: 4, name: 'Abdelkader', firstname: 'Louay', age: 23, cin: '12345678', job: 'Designer',     path: 'avatars/a4.png' },
-    { id: 5, name: 'Bouzouita',  firstname: 'Baya',  age: 30, cin: '02340145', job: 'Enseignante',  path: 'avatars/a5.png' }
-  ];
+  getCvs(): Observable<Cv[]> {
+    return this.http.get<Cv[]>(CVS_URL).pipe(
+      catchError(() => {
+        this.toast.error('Problème avec l’API : affichage de CVs fictifs.');
+        return of(FAKE_CVS);
+      }),
+    );
+  }
 
-  getCvById(id: number): Cv | undefined {
-    return this.cvs.find(cv => cv.id === id);
+  getCvById(id: number): Observable<Cv> {
+    return this.http.get<Cv>(`${CVS_URL}/${id}`).pipe(
+      catchError((error: unknown) => {
+        const fakeCv = FAKE_CVS.find((cv) => cv.id === id);
+        this.toast.error(
+          fakeCv ? 'Problème avec l’API : affichage d’un CV fictif.' : 'CV introuvable.',
+        );
+        return fakeCv ? of(fakeCv) : throwError(() => error);
+      }),
+    );
   }
 }

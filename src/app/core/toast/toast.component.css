@@ -1,0 +1,14 @@
+.toast {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 1000;
+  padding: 16px 22px;
+  border-radius: 8px;
+  background-color: #146c43;
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.toast-error { background-color: #b02a37; }

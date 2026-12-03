@@ -1,8 +1,9 @@
+import { NgOptimizedImage } from '@angular/common';
 import { Component, input, output } from '@angular/core';
 import { Cv } from '../../../models/cv';
 
 @Component({
-  imports: [],
+  imports: [NgOptimizedImage],
   selector: 'app-cv-item',
   styleUrl: './cv-item.component.css',
   templateUrl: './cv-item.component.html',
