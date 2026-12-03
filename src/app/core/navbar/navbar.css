@@ -4,3 +4,16 @@
 a { color: #c8d1e6; text-decoration: none; padding: .25rem .6rem; border-radius: 4px; }
 a:hover { background: #2e3d63; }
 a.active { background: #4f6bed; color: #fff; }
+
+.spacer { flex: 1; }
+
+.logout {
+  color: #fff;
+  background: #c0392b;
+  border: 0;
+  padding: .25rem .8rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+}
+.logout:hover { background: #e04b3a; }

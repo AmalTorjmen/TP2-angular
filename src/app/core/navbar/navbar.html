@@ -1,6 +1,15 @@
 <nav class="navbar">
-  <span class="brand">TP1 Angular · RT4</span>
+  <span class="brand">TP2 Angular · RT4</span>
+
   @for (l of links; track l.path) {
     <a [routerLink]="l.path" routerLinkActive="active">{{ l.label }}</a>
+  }
+
+  <span class="spacer"></span>
+
+  @if (isLoggedIn()) {
+    <button type="button" class="logout" (click)="logout()">Logout</button>
+  } @else {
+    <a routerLink="/login" routerLinkActive="active">Login</a>
   }
 </nav>

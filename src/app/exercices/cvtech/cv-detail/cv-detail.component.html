@@ -1,6 +1,11 @@
-@if (cv(); as c) {
+<a routerLink="/cv">← Retour à la liste</a>
+
+@if (cvResource.isLoading()) {
+  <p class="placeholder" role="status">Chargement du CV…</p>
+} @else if (cv(); as c) {
   <div class="card">
-    <app-cv-list title="" [cvs]="[c]" [imageSize]="96" />
+    <img [ngSrc]="c.path || 'avatars/default.svg'" [alt]="c.firstname" width="96" height="96">
+    <h2>{{ c.firstname }} {{ c.name }}</h2>
     <p class="job">{{ c.job }}</p>
     <dl>
       <dt>Âge</dt><dd>{{ c.age }} ans</dd>
@@ -8,7 +13,7 @@
       <dt>Id</dt><dd>{{ c.id }}</dd>
     </dl>
 
-    <!--  MODIFIÉ : désactivé si déjà embauché + texte dynamique -->
+    <!-- désactivé si déjà embauché + texte dynamique -->
     <button
       type="button"
       class="btn-hire"
@@ -16,6 +21,18 @@
       (click)="embaucher()">
       {{ dejaEmbauche() ? 'Déjà embauché' : 'Embaucher' }}
     </button>
+
+
+    <!-- Delete : visible uniquement si l'utilisateur est authentifié -->
+    @if (authService.isLoggedIn()) {
+      <button
+        type="button"
+        class="btn-delete"
+        [disabled]="deleting()"
+        (click)="deleteCv()">
+        Supprimer
+      </button>
+    }
   </div>
 } @else {
   <p class="placeholder">Cliquez sur un CV pour voir ses détails.</p>

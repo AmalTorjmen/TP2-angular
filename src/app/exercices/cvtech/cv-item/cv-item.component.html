@@ -2,4 +2,12 @@
   <img [ngSrc]="cv().path || 'avatars/default.svg'" [alt]="cv().firstname"
        [width]="imageSize()" [height]="imageSize()">
   <span>{{ cv().firstname }} {{ cv().name }}</span>
+
+  <button type="button" class="btn-details"
+          [routerLink]="['/cv', 'detail', cv().id]"
+          (click)="$event.stopPropagation()">
+    Détails
+  </button>
+  
+  
 </div>

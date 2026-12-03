@@ -1,25 +1,52 @@
 import { Routes } from '@angular/router';
-import { Ex1ColorDiv } from './exercices/ex1-color-div/ex1-color-div';
-import { Ex2Ttc } from './exercices/ex2-ttc/ex2-ttc';
-import { MiniWord } from './exercices/mini-word/mini-word';
-import { RainbowDemo } from './exercices/rainbow/rainbow-demo/rainbow-demo';
-import { Ex7Todo } from './exercices/ex7-todo/ex7-todo';
-import { CvTech } from './exercices/cvtech/cvtech';
-import { Ex8WeekTodo } from './exercices/ex8-week-todo/ex8-week-todo';
-import { Login } from './auth/login/login';
-
-
+import { CV_ROUTES } from './exercices/cvtech/cv.routes';
+import { guestGuard } from './core/guards/guest.guard';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'ex1', pathMatch: 'full' }, // redirige vers ex1 automatiquement
-  { path: 'ex1', component: Ex1ColorDiv },
-  { path: 'ex2', component: Ex2Ttc },
-  { path: 'cv', component: CvTech },
-  { path: 'mini-word', component: MiniWord },       
-  { path: 'rainbow', component: RainbowDemo },     
-  { path: 'todo', component: Ex7Todo },             
-  { path: 'week-todo', component: Ex8WeekTodo },   
-  { path: 'login', component: Login },  
-  { path: '**', redirectTo: 'ex1' },
-  
+  { path: '', redirectTo: 'cv', pathMatch: 'full' },
+
+  {
+    path: 'ex1',
+    title: 'Div coloré',
+    loadComponent: () =>
+      import('./exercices/ex1-color-div/ex1-color-div').then((m) => m.Ex1ColorDiv),
+  },
+  {
+    path: 'ex2',
+    title: 'TTC',
+    loadComponent: () => import('./exercices/ex2-ttc/ex2-ttc').then((m) => m.Ex2Ttc),
+  },
+  {
+    path: 'mini-word',
+    title: 'Mini Word',
+    loadComponent: () => import('./exercices/mini-word/mini-word').then((m) => m.MiniWord),
+  },
+  {
+    path: 'rainbow',
+    title: 'Arc-en-ciel',
+    loadComponent: () =>
+      import('./exercices/rainbow/rainbow-demo/rainbow-demo').then((m) => m.RainbowDemo),
+  },
+  {
+    path: 'todo',
+    title: 'Todo',
+    loadComponent: () => import('./exercices/ex7-todo/ex7-todo').then((m) => m.Ex7Todo),
+  },
+  {
+    path: 'week-todo',
+    title: 'WeekTodo',
+    loadComponent: () =>
+      import('./exercices/ex8-week-todo/ex8-week-todo').then((m) => m.Ex8WeekTodo),
+  },
+
+ ...CV_ROUTES,
+
+  {
+    path: 'login',
+    title: 'Login',
+    canActivate: [guestGuard],
+    loadComponent: () => import('./auth/login/login').then((m) => m.Login),
+  },
+
+  { path: '**', redirectTo: 'cv' },
 ];
