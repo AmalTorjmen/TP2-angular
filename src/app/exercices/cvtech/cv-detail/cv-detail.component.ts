@@ -62,7 +62,7 @@ export class CvDetailComponent {
       },
       error: () => {
         this.deleting.set(false);
-        this.toast.error('Suppression impossible : vérifiez votre connexion ou reconnectez-vous.');
+        this.toast.error('Suppression impossible');
       },
     });
   }
