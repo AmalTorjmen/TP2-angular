@@ -14,14 +14,15 @@
     </dl>
 
     <!-- désactivé si déjà embauché + texte dynamique -->
-    <button
-      type="button"
-      class="btn-hire"
-      [disabled]="dejaEmbauche()"
-      (click)="embaucher()">
-      {{ dejaEmbauche() ? 'Déjà embauché' : 'Embaucher' }}
-    </button>
-
+    @if (authService.isLoggedIn()) {
+      <button
+        type="button"
+        class="btn-hire"
+        [disabled]="dejaEmbauche()"
+        (click)="embaucher()">
+        {{ dejaEmbauche() ? 'Déjà embauché' : 'Embaucher' }}
+      </button>
+    }
 
     <!-- Delete : visible uniquement si l'utilisateur est authentifié -->
     @if (authService.isLoggedIn()) {
