@@ -1,15 +1,28 @@
+
 import { SchemaPath, validate } from '@angular/forms/signals';
 
-// Liste des emails interdits (modifiable)
-export const BLACKLISTED_EMAILS = ['student@mailinator.com', 'student@guerrillamail.com', 'student@10minutemail.com'];
+// Liste des domaines email interdits
+export const BLACKLISTED_EMAILS: RegExp[] = [
+  /^[^@]+@mailinator\.com$/i,
+  /^[^@]+@guerrillamail\.com$/i,
+  /^[^@]+@10minutemail\.com$/i
+];
 
-// Validateur personnalisé : refuse les emails de la blacklist
-export function blacklist(path: SchemaPath<string>, forbidden: string[] = BLACKLISTED_EMAILS) {
+// Validateur personnalisé : refuse les emails blacklistés
+export function blacklist(
+  path: SchemaPath<string>,
+  forbidden: RegExp[] = BLACKLISTED_EMAILS
+) {
   validate(path, (ctx) => {
-    const value = ctx.value().trim().toLowerCase();
-    if (value && forbidden.includes(value)) {
-      return { kind: 'blacklist', message: 'Cet email est interdit' };
+    const value = (ctx.value() ?? '').trim().toLowerCase();
+
+    if (value && forbidden.some(pattern => pattern.test(value))) {
+      return {
+        kind: 'blacklist',
+        message: 'Cet email est interdit'
+      };
     }
+
     return undefined;
   });
 }
