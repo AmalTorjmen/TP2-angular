@@ -51,7 +51,6 @@ export const routes: Routes = [
       {
         path: 'detail/:id',
         title: 'Détail du CV',
-        canActivate: [authGuard],
         loadComponent: () =>
           import('./exercices/cvtech/cv-detail/cv-detail.component')
             .then((m) => m.CvDetailComponent),
